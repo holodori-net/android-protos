@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "requestedVersion": "1.2.1",
+  "requestedVersion": "1.2.101",
   "app": {
-    "versionName": "1.2.1",
-    "versionCode": 1790677050
+    "versionName": "1.2.101",
+    "versionCode": 1793072585
   },
-  "archiveSha256": "b8a8a53e8df59e942ae531627ebf6b37c356e4df2e49ef9e330056408dab498a",
+  "archiveSha256": "b68377d1447132a81d0e672c735a9bed31f4db4e76db9e3590dbf2d75ed566b1",
   "inputs": {
-    "il2cpp": "950ca3bbd126f9f1343593180098bfa37aeae4aaa5707ee0a4421423648ad235",
-    "metadata": "b2a32b38ac971ccdbcdf51bf791416d4408678a560c48efea781bbf82375e2b7",
-    "literals": "74aaa2a03b6996d8c5b69a67d06440a94a93c9e09713f9806e16b0903df24d2d",
-    "methods": "fd67893e904cca16aa7d5ea92ec4b0e955852f5d69a012048827ff9d4557b3ec",
-    "fields": "b2e087002e3d354b36576b5349d6ba62ffd6aca5e42989506642cefa1e871f20"
+    "il2cpp": "cd955acb5bb9ea83894a81b4080269bea9f368668efd29e315ee4a2baa557f3a",
+    "metadata": "23136905a45cad2ccf6629e003d8f82adabfc90bc72e0684202727958966ee1e",
+    "literals": "a94ad99c8ab2414c24e2f2334cbb83f1f51cdc03cef7a2fb971debad645e6d13",
+    "methods": "ac7e64aaee8090f84069cf0de3cb6798e9bfb74d190c8801729db37cfab839f0",
+    "fields": "f677756039dc02a55b1717988a318298dea047015699e2be15f100e42f805bf4"
   },
   "tools": {
-    "node": "v26.10.0",
+    "node": "v26.13.0",
     "acquisition": {
-      "goopdl": "goopdl 1.2.1",
+      "goopdl": "goopdl 1.4.1",
       "aapt": "Android Asset Packaging Tool, v0.2-debian"
     },
     "indexer": {
       "command": "il2cppdumper",
-      "version": "Il2CppDumper repository https://github.com/vmpprotect/Il2CppDumper.git ref master commit 24d8241b76ae79bbca92abc64aca00f66b3f11ce framework net8.0 dotnet-sdk 10.0.401"
+      "version": "Il2CppDumper repository https://github.com/vmpprotect/Il2CppDumper.git ref master commit 24d8241b76ae79bbca92abc64aca00f66b3f11ce framework net8.0 dotnet-sdk 10.0.403"
     },
     "protoc": {
       "status": "validated",
@@ -30,11 +30,11 @@
     }
   },
   "counts": {
-    "methods": 250738,
-    "literals": 49936,
+    "methods": 252085,
+    "literals": 50428,
     "fields": 2,
-    "descriptors": 612,
-    "protoSources": 612
+    "descriptors": 613,
+    "protoSources": 613
   },
   "validation": {
     "protoSources": {
@@ -48,7 +48,7 @@
     "manifest": "manifest.json",
     "descriptorSet": {
       "path": "descriptor-set.pb",
-      "sha256": "1888a6392892dab8d7a3385fbd80f597b027b95237e600edc6f8f58ee43e9c98"
+      "sha256": "deb048bedf79ad78b65e923b5ed2536c200f777afb1768844f63459a0be92c8d"
     },
     "descriptors": "descriptors"
   }

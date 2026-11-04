@@ -82,6 +82,16 @@ message AccountMigrationLinkGoogleResponse {
   .rpc.api.common.Response common_response = 9999;
 }
 
+message AccountMigrationLinkGooglePlayGamesRequest {
+  string server_auth_code = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }, (options.zap.hidden) = true];
+  bool is_force = 2;
+}
+
+message AccountMigrationLinkGooglePlayGamesResponse {
+  .rpc.api.AccountMigrationLinkResult link_result = 1;
+  .rpc.api.common.Response common_response = 9999;
+}
+
 message AccountMigrationLinkResult {
   bool is_already_linked = 1;
   .rpc.api.AccountMigrationLinkResult.LinkedUserInfo linked_user_info = 2;
@@ -126,6 +136,11 @@ service AccountMigration {
     option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true };
     option (options.check_option.error) = { error_codes: ERROR_CODE_MIGRATION_BAN, error_codes: ERROR_CODE_MIGRATION_PROVIDER_ALREADY_LINKED, error_codes: ERROR_CODE_MIGRATION_TARGET_NOT_FOUND };
     option (google.api.http) = { post: "/AccountMigration/LinkGoogle", body: "*" };
+  }
+  rpc LinkGooglePlayGames (.rpc.api.AccountMigrationLinkGooglePlayGamesRequest) returns (.rpc.api.AccountMigrationLinkGooglePlayGamesResponse) {
+    option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true };
+    option (options.check_option.error) = { error_codes: ERROR_CODE_MIGRATION_BAN, error_codes: ERROR_CODE_MIGRATION_PROVIDER_ALREADY_LINKED, error_codes: ERROR_CODE_MIGRATION_TARGET_NOT_FOUND };
+    option (google.api.http) = { post: "/AccountMigration/LinkGooglePlayGames", body: "*" };
   }
   rpc PrepareMigrationProviderWithoutAuth (.rpc.api.AccountMigrationPrepareMigrationProviderWithoutAuthRequest) returns (.rpc.api.AccountMigrationPrepareMigrationProviderWithoutAuthResponse) {
     option (options.check_option.check) = { disabled_game_auth_token: true, disabled_master_version: true };

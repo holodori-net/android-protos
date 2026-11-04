@@ -4,6 +4,8 @@ syntax = "proto3";
 package rpc.api;
 
 import "buf/validate/validate.proto";
+import "entity/master/options/master.proto";
+import "enums/achievement_category_type.gen.proto";
 import "google/api/annotations.proto";
 import "options/check_option.proto";
 import "rpc/api/common/mission.gen.proto";
@@ -25,9 +27,33 @@ message AchievementReceiveRewardResponse {
   .rpc.api.common.Response common_response = 9999;
 }
 
+message AchievementReceiveCategoryRewardRequest {
+  .enums.AchievementCategoryType achievement_category_type = 1 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0 } }];
+}
+
+message AchievementReceiveCategoryRewardResponse {
+  repeated .rpc.api.AchievementReceiveCategoryRewardResponse.AchievementGroupRewardResult achievement_group_reward_results = 1;
+  .rpc.api.common.Response common_response = 9999;
+  message AchievementGroupRewardResult {
+    string achievement_group_id = 1 [(options.master.fk) = "AchievementGroup:id"];
+    repeated .rpc.api.common.RewardResult reward_results = 2;
+    repeated .rpc.api.AchievementReceiveCategoryRewardResponse.AchievementGroupRewardResult.ReceivedMission received_missions = 3;
+    int32 reward_character_exp_quantity = 4;
+    repeated .rpc.api.common.RewardResult character_level_up_reward_results = 5;
+    message ReceivedMission {
+      string mission_id = 1 [(options.master.fk) = "Mission:id"];
+      repeated int32 thresholds = 2;
+    }
+  }
+}
+
 service Achievement {
   rpc ReceiveReward (.rpc.api.AchievementReceiveRewardRequest) returns (.rpc.api.AchievementReceiveRewardResponse) {
     option (options.check_option.check) = { enabled_response_cache: true };
     option (google.api.http) = { post: "/Achievement/ReceiveReward", body: "*" };
+  }
+  rpc ReceiveCategoryReward (.rpc.api.AchievementReceiveCategoryRewardRequest) returns (.rpc.api.AchievementReceiveCategoryRewardResponse) {
+    option (options.check_option.check) = { enabled_response_cache: true };
+    option (google.api.http) = { post: "/Achievement/ReceiveCategoryReward", body: "*" };
   }
 }
