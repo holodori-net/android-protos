@@ -1,0 +1,18 @@
+// Generated from APK FileDescriptorProto; original .proto source was not recovered.
+syntax = "proto3";
+
+package entity.master;
+
+import "entity/master/options/master.proto";
+
+option go_package = "github.com/qua-vision/vision-server/pkg/pb/master";
+option csharp_namespace = "Vision.Common.Proto.Master";
+
+message ShogiCharacterPersonality {
+  option (options.master.table) = true;
+  string character_id = 1 [(options.master.pk) = true, (options.master.fk) = "Character:id"];
+  string shogi_character_personality_parameter_group_id = 2 [(options.master.fk) = "ShogiCharacterPersonalityParameter:group_id"];
+  int32 personality_weight = 3 [(options.master.optional) = true];
+  int32 base_miss_rate = 4 [(options.master.optional) = true];
+  int32 selection_score = 5 [(options.master.optional) = true];
+}

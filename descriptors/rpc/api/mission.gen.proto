@@ -5,6 +5,7 @@ package rpc.api;
 
 import "buf/validate/validate.proto";
 import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
 import "options/check_option.proto";
 import "rpc/api/common/mission.gen.proto";
 import "rpc/api/common/response.gen.proto";
@@ -43,6 +44,10 @@ message MissionPurchasePassLevelResponse {
   .rpc.api.common.Response common_response = 9999;
 }
 
+message MissionForceUpdateMusicReleaseMissionResponse {
+  .rpc.api.common.Response common_response = 9999;
+}
+
 service Mission {
   rpc ReceiveReward (.rpc.api.MissionReceiveRewardRequest) returns (.rpc.api.MissionReceiveRewardResponse) {
     option (options.check_option.check) = { enabled_response_cache: true };
@@ -55,5 +60,9 @@ service Mission {
   rpc PurchasePassLevel (.rpc.api.MissionPurchasePassLevelRequest) returns (.rpc.api.MissionPurchasePassLevelResponse) {
     option (options.check_option.check) = { enabled_response_cache: true };
     option (google.api.http) = { post: "/Mission/PurchasePassLevel", body: "*" };
+  }
+  rpc ForceUpdateMusicReleaseMission (.google.protobuf.Empty) returns (.rpc.api.MissionForceUpdateMusicReleaseMissionResponse) {
+    option (options.check_option.check) = { enabled_response_cache: true };
+    option (google.api.http) = { post: "/Mission/ForceUpdateMusicReleaseMission", body: "*" };
   }
 }

@@ -37,6 +37,7 @@ message EventListEventInfoResponse {
     string view_condition_group_id = 12 [(options.master.fk) = "Condition:group_id", (options.master.optional) = true];
     string unlock_condition_group_id = 13 [(options.master.fk) = "Condition:group_id", (options.master.optional) = true];
     .rpc.api.EventListEventInfoResponse.EventInfo.MarathonInfo marathon_info = 14;
+    int32 priority = 15 [(options.zap.hidden) = true];
     message MarathonInfo {
       string exchange_booth_group_id = 1 [(options.master.fk) = "ExchangeBoothGroup:id"];
       int64 aggregation_start_time = 2 [(options.zap.hidden) = true];
@@ -148,6 +149,7 @@ message EventListEventInfoForPortalResponse {
     string mission_group_id = 11 [(options.master.fk) = "MissionGroup:id"];
     string view_condition_group_id = 12 [(options.master.fk) = "Condition:group_id", (options.master.optional) = true];
     string unlock_condition_group_id = 13 [(options.master.fk) = "Condition:group_id", (options.master.optional) = true];
+    int32 priority = 14;
   }
 }
 

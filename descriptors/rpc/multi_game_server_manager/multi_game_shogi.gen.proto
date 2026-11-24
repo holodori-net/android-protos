@@ -1,0 +1,26 @@
+// Generated from APK FileDescriptorProto; original .proto source was not recovered.
+syntax = "proto3";
+
+package rpc.multi_game_server_manager;
+
+import "enums/shogi_piece_type.gen.proto";
+import "google/protobuf/empty.proto";
+
+option go_package = "github.com/qua-vision/vision-server/pkg/pb/rpc/multi_game_server_manager";
+option csharp_namespace = "Vision.Common.Proto.MultiGameServerManager";
+
+message MultiGameShogiListPieceCharacterResponse {
+  repeated .rpc.multi_game_server_manager.MultiGameShogiListPieceCharacterResponse.UserPieceCharacter user_piece_characters = 1;
+  message UserPieceCharacter {
+    string public_user_id = 1;
+    repeated .rpc.multi_game_server_manager.MultiGameShogiListPieceCharacterResponse.UserPieceCharacter.ShogiPieceCharacter piece_characters = 2;
+    message ShogiPieceCharacter {
+      .enums.ShogiPieceType piece_type = 1;
+      string character_id = 2;
+    }
+  }
+}
+
+service MultiGameShogi {
+  rpc ListPieceCharacter (.google.protobuf.Empty) returns (.rpc.multi_game_server_manager.MultiGameShogiListPieceCharacterResponse);
+}

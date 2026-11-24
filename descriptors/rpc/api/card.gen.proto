@@ -62,6 +62,14 @@ message CardUpgradePotentialRequest {
   int32 after_potential_upgrade_count = 2 [(buf.validate.field) = { int32: { gte: 1 } }];
 }
 
+message CardUpgradePotentialAllRequest {
+  repeated .rpc.api.CardUpgradePotentialAllRequest.CardPotentialUpgrade potential_upgrades = 1 [(buf.validate.field) = { repeated: { min_items: 1, max_items: 200 } }];
+  message CardPotentialUpgrade {
+    string card_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+    int32 after_potential_upgrade_count = 2 [(buf.validate.field) = { int32: { gte: 1 } }];
+  }
+}
+
 message CardLevelUpResponse {
   .rpc.api.common.Response common_response = 9999;
 }
@@ -71,6 +79,10 @@ message CardLevelLimitBreakResponse {
 }
 
 message CardUpgradePotentialResponse {
+  .rpc.api.common.Response common_response = 9999;
+}
+
+message CardUpgradePotentialAllResponse {
   .rpc.api.common.Response common_response = 9999;
 }
 
@@ -94,5 +106,9 @@ service Card {
   rpc UpgradePotential (.rpc.api.CardUpgradePotentialRequest) returns (.rpc.api.CardUpgradePotentialResponse) {
     option (options.check_option.check) = { enabled_response_cache: true };
     option (google.api.http) = { post: "/Card/UpgradePotential", body: "*" };
+  }
+  rpc UpgradePotentialAll (.rpc.api.CardUpgradePotentialAllRequest) returns (.rpc.api.CardUpgradePotentialAllResponse) {
+    option (options.check_option.check) = { enabled_response_cache: true };
+    option (google.api.http) = { post: "/Card/UpgradePotentialAll", body: "*" };
   }
 }

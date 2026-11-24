@@ -1,0 +1,149 @@
+// Generated from APK FileDescriptorProto; original .proto source was not recovered.
+syntax = "proto3";
+
+package rpc.api;
+
+import "buf/validate/validate.proto";
+import "entity/master/options/master.proto";
+import "enums/shogi_piece_type.gen.proto";
+import "enums/shogi_result_type.gen.proto";
+import "google/api/annotations.proto";
+import "options/check_option.proto";
+import "options/zap.proto";
+import "rpc/api/common/marathon.gen.proto";
+import "rpc/api/common/multi_game.gen.proto";
+import "rpc/api/common/response.gen.proto";
+import "rpc/api/common/reward.gen.proto";
+import "rpc/api/common/shogi.gen.proto";
+import "rpc/api/common/storage_url.gen.proto";
+
+option go_package = "github.com/qua-vision/vision-server/pkg/pb/rpc/api";
+option csharp_namespace = "Vision.Common.Proto.Api";
+
+message ShogiStartSingleRequest {
+  string shogi_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  int32 reward_up_stamina_consumption_quantity = 2 [(buf.validate.field) = { int32: { gte: 0 } }];
+  string character_id = 3 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+}
+
+message ShogiStartSingleResponse {
+  int32 seed = 1;
+  string shogi_id = 2;
+  repeated .rpc.api.ShogiStartSingleResponse.NpcPieceCharacter npc_piece_characters = 3;
+  .rpc.api.common.Response common_response = 9999;
+  message NpcPieceCharacter {
+    .enums.ShogiPieceType piece_type = 1;
+    string character_id = 2 [(options.master.fk) = "Character:id"];
+  }
+}
+
+message ShogiFinishSingleRequest {
+  .enums.ShogiResultType result_type = 1 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0 } }];
+  repeated .rpc.api.common.ShogiPieceResult piece_results = 2 [(buf.validate.field) = { repeated: { max_items: 5 } }];
+}
+
+message ShogiFinishSingleResponse {
+  bool is_first_clear = 1;
+  repeated .rpc.api.common.RewardResult reward_results = 2;
+  int32 reward_up_stamina_consumption_quantity = 3;
+  int64 benefit_license_reward_quantity_up_permil_up = 4;
+  repeated .rpc.api.common.RewardQuantityUp reward_ups_by_skill_tree = 5;
+  .rpc.api.common.StorageUrlInfo play_log_upload_url = 6 [(options.zap.hidden) = true];
+  .rpc.api.common.MarathonMiniGameResult marathon_mini_game_result = 100;
+  .rpc.api.common.Response common_response = 9999;
+}
+
+message ShogiMatchRandomRequest {
+  string shogi_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  .rpc.api.common.MultiGameMatchRandomInfo match_random_info = 1000;
+}
+
+message ShogiMatchRandomResponse {
+  .rpc.api.common.MultiGameMatchInfo match_info = 1;
+  .rpc.api.common.Response common_response = 9999;
+}
+
+message ShogiCreatePrivateRoomRequest {
+  string shogi_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  .rpc.api.common.MultiGameCreatePrivateRoomInfo create_private_room_info = 1000;
+}
+
+message ShogiCreatePrivateRoomResponse {
+  .rpc.api.common.MultiGameMatchInfo match_info = 1;
+  .rpc.api.common.Response common_response = 9999;
+}
+
+message ShogiStartMultiRequest {
+  string shogi_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  int32 reward_up_stamina_consumption_quantity = 2 [(buf.validate.field) = { int32: { gte: 0 } }];
+  string character_id = 3 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  bool is_private_room = 4;
+  repeated .rpc.api.common.MultiGameStampSendInfo stamp_send_infos = 100;
+  repeated .rpc.api.common.MultiGameParkEmotionSendInfo park_emotion_send_infos = 101;
+}
+
+message ShogiStartMultiResponse {
+  int64 stage_random_seed = 1;
+  .rpc.api.common.Response common_response = 9999;
+}
+
+message ShogiFinishMultiRequest {
+  string multi_game_result_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  repeated .rpc.api.common.MultiGameStampSendInfo stamp_send_infos = 100 [(buf.validate.field) = { repeated: { max_items: 200 } }];
+}
+
+message ShogiFinishMultiResponse {
+  .rpc.api.common.ShogiResultInfo shogi_result_info = 1;
+  repeated .rpc.api.common.RewardResult reward_results = 2;
+  int32 reward_up_stamina_consumption_quantity = 3;
+  .rpc.api.common.MultiGameResultPrivateRoomInfo private_room_info = 4;
+  int64 benefit_license_reward_quantity_up_permil_up = 5;
+  repeated .rpc.api.common.RewardQuantityUp reward_ups_by_skill_tree = 6;
+  .rpc.api.common.StorageUrlInfo play_log_upload_url = 7 [(options.zap.hidden) = true];
+  .rpc.api.common.MarathonMiniGameResult marathon_mini_game_result = 100;
+  .rpc.api.common.Response common_response = 9999;
+}
+
+message ShogiSavePieceCharacterRequest {
+  repeated .rpc.api.ShogiSavePieceCharacterRequest.PieceCharacter piece_characters = 1 [(buf.validate.field) = { repeated: { min_items: 3, max_items: 3 } }];
+  message PieceCharacter {
+    .enums.ShogiPieceType piece_type = 1 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0 } }];
+    string character_id = 2 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  }
+}
+
+message ShogiSavePieceCharacterResponse {
+  .rpc.api.common.Response common_response = 9999;
+}
+
+service Shogi {
+  rpc MatchRandom (.rpc.api.ShogiMatchRandomRequest) returns (.rpc.api.ShogiMatchRandomResponse) {
+    option (options.check_option.check) = { enabled_response_cache: true };
+    option (google.api.http) = { post: "/Shogi/MatchRandom", body: "*" };
+  }
+  rpc CreatePrivateRoom (.rpc.api.ShogiCreatePrivateRoomRequest) returns (.rpc.api.ShogiCreatePrivateRoomResponse) {
+    option (options.check_option.check) = { enabled_response_cache: true };
+    option (options.check_option.error) = { error_codes: ERROR_CODE_MULTI_GAME_REMATCH_EXPIRED };
+    option (google.api.http) = { post: "/Shogi/CreatePrivateRoom", body: "*" };
+  }
+  rpc StartSingle (.rpc.api.ShogiStartSingleRequest) returns (.rpc.api.ShogiStartSingleResponse) {
+    option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true };
+    option (google.api.http) = { post: "/Shogi/StartSingle", body: "*" };
+  }
+  rpc StartMulti (.rpc.api.ShogiStartMultiRequest) returns (.rpc.api.ShogiStartMultiResponse) {
+    option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true };
+    option (google.api.http) = { post: "/Shogi/StartMulti", body: "*" };
+  }
+  rpc FinishSingle (.rpc.api.ShogiFinishSingleRequest) returns (.rpc.api.ShogiFinishSingleResponse) {
+    option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true, enabled_request_signature: true };
+    option (google.api.http) = { post: "/Shogi/FinishSingle", body: "*" };
+  }
+  rpc FinishMulti (.rpc.api.ShogiFinishMultiRequest) returns (.rpc.api.ShogiFinishMultiResponse) {
+    option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true };
+    option (google.api.http) = { post: "/Shogi/FinishMulti", body: "*" };
+  }
+  rpc SavePieceCharacter (.rpc.api.ShogiSavePieceCharacterRequest) returns (.rpc.api.ShogiSavePieceCharacterResponse) {
+    option (options.check_option.check) = { enabled_response_cache: true };
+    option (google.api.http) = { post: "/Shogi/SavePieceCharacter", body: "*" };
+  }
+}

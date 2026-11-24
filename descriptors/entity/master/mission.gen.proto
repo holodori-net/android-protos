@@ -13,6 +13,9 @@ option csharp_namespace = "Vision.Common.Proto.Master";
 
 message Mission {
   option (options.master.table) = true;
+  option (options.master.indexes) = "mission_group_id";
+  option (options.master.indexes) = "achievement_group_id";
+  option (options.master.indexes) = "character_id";
   string id = 1 [(options.master.pk) = true];
   string mission_group_id = 2 [(options.master.fk) = "MissionGroup:id", (options.master.optional) = true, (options.master.index) = true];
   string achievement_group_id = 3 [(options.master.fk) = "AchievementGroup:id", (options.master.optional) = true, (options.master.index) = true];

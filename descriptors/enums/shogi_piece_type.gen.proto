@@ -6,9 +6,11 @@ package enums;
 option go_package = "github.com/qua-vision/vision-server/pkg/domain/enum";
 option csharp_namespace = "Vision.Common.Proto.Enums";
 
-enum ParkScriptParameterType {
-  PARK_SCRIPT_PARAMETER_TYPE_UNKNOWN = 0;
-  PARK_SCRIPT_PARAMETER_TYPE_INT = 1;
-  PARK_SCRIPT_PARAMETER_TYPE_FLOAT = 2;
-  PARK_SCRIPT_PARAMETER_TYPE_VECTOR3 = 3;
+enum ShogiPieceType {
+  SHOGI_PIECE_TYPE_UNKNOWN = 0;
+  SHOGI_PIECE_TYPE_LION = 1;
+  SHOGI_PIECE_TYPE_GIRAFFE = 2;
+  SHOGI_PIECE_TYPE_ELEPHANT = 3;
+  SHOGI_PIECE_TYPE_CHICK = 4;
+  SHOGI_PIECE_TYPE_ROOSTER = 5;
 }

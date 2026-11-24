@@ -5,6 +5,7 @@ package rpc.api;
 
 import "buf/validate/validate.proto";
 import "enums/payment_method.gen.proto";
+import "enums/payment_pending_receipt_recovery_type.gen.proto";
 import "enums/shop_charge_item_type.gen.proto";
 import "google/api/annotations.proto";
 import "options/check_option.proto";
@@ -89,6 +90,20 @@ message PaymentFulfillOrderResponse {
   .rpc.api.common.Response common_response = 9999;
 }
 
+message PaymentListPendingReceiptSettingRequest {
+  .enums.PaymentMethod payment_method = 1 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0 } }];
+  repeated string payment_transaction_ids = 2 [(buf.validate.field) = { repeated: { min_items: 1, max_items: 200, unique: true, items: { string: { min_bytes: 1 } } } }];
+}
+
+message PaymentListPendingReceiptSettingResponse {
+  repeated .rpc.api.PaymentListPendingReceiptSettingResponse.PendingReceiptSetting pending_receipt_settings = 1;
+  .rpc.api.common.Response common_response = 9999;
+  message PendingReceiptSetting {
+    string payment_transaction_id = 1;
+    .enums.PaymentPendingReceiptRecoveryType recovery_type = 2;
+  }
+}
+
 message PaymentCreateOrderResponse {
   .rpc.api.common.Response common_response = 9999;
 }
@@ -124,5 +139,9 @@ service Payment {
     option (options.check_option.check) = { enabled_response_cache: true };
     option (options.check_option.error) = { error_codes: ERROR_CODE_PAYMENT_NOT_REGISTERED_BIRTHDAY, error_codes: ERROR_CODE_PAYMENT_EXCEED_MAX_PAID_STONE_QUANTITY, error_codes: ERROR_CODE_PAYMENT_EXCEED_MAX_PURCHASE_COUNT, error_codes: ERROR_CODE_PAYMENT_EXCEED_MAX_MONTHLY_PAID_QUANTITY, error_codes: ERROR_CODE_PAYMENT_FULFILL_ORDER_BLOCKED_DONT_RECOVERY_FOREVER, error_codes: ERROR_CODE_PAYMENT_FULFILL_ORDER_BLOCKED_CHALLENGE_RECOVERY_NEXT_TIME };
     option (google.api.http) = { post: "/Payment/FulfillOrder", body: "*" };
+  }
+  rpc ListPendingReceiptSetting (.rpc.api.PaymentListPendingReceiptSettingRequest) returns (.rpc.api.PaymentListPendingReceiptSettingResponse) {
+    option (options.check_option.check) = { enabled_response_cache: true };
+    option (google.api.http) = { post: "/Payment/ListPendingReceiptSetting", body: "*" };
   }
 }
