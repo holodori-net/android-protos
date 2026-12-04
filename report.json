@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "requestedVersion": "1.3.0",
+  "requestedVersion": "1.3.1",
   "app": {
-    "versionName": "1.3.0",
-    "versionCode": 1794558081
+    "versionName": "1.3.1",
+    "versionCode": 1795686214
   },
-  "archiveSha256": "38e54780c6b66550b4ea9ba45e7f048f6e6fdb0c93a9334c9a2b1d0d98057181",
+  "archiveSha256": "5ad915f1e281fcbc109e96d8720b2dfef3b133e40e2bb2e0d4e16302bbca851b",
   "inputs": {
-    "il2cpp": "ac2a4dcbfe2fe40e121dc5dd6f8f31618062c367e2a67fec0e8ebb7dedb9775c",
-    "metadata": "3bc6bcf55a6b9d67c1de0be3f3908d0d936911ad7993a0f63d9e89ef87a7cc05",
-    "literals": "4c95b8d1851fbb1c3de412ad57911278c4b9c01aa48d31cc30aacb8cb0b09fe1",
-    "methods": "710cbe613e6f150e01c16ce142bf478e09afe889fcc2d6d07e7ba3bffc151034",
-    "fields": "5c25afbfbf334388f87b9e1ecef6cf3a48ec0fd199a1f32e4dfe4f71b91d8006"
+    "il2cpp": "dc65a0b372bd34d7a8cdb72225969335da453a2431c3bb087616b01f8f0bfdda",
+    "metadata": "487cddd44459b9ac351ccdad41eaea16d7ca8376f98d909935f7b1473708a534",
+    "literals": "75a6a80289473e920712adf85fea19e8768d91ce59f467db6335d4553e3b0757",
+    "methods": "b4cc76fd0bb32eefe09174ce35a97dd3da06fe57c6804abab74f7f90c34609cd",
+    "fields": "deb3a4b986fd51249d5d88959465c7dad162ea135a29ed41177aa9f4b6f6c81e"
   },
   "tools": {
-    "node": "v26.13.1",
+    "node": "v26.14.0",
     "acquisition": {
-      "goopdl": "goopdl 2.0.3",
+      "goopdl": "goopdl 2.0.5",
       "aapt": "Android Asset Packaging Tool, v0.2-debian"
     },
     "indexer": {
@@ -30,8 +30,8 @@
     }
   },
   "counts": {
-    "methods": 262210,
-    "literals": 52380,
+    "methods": 262217,
+    "literals": 52381,
     "fields": 2,
     "descriptors": 655,
     "protoSources": 655
@@ -48,7 +48,7 @@
     "manifest": "manifest.json",
     "descriptorSet": {
       "path": "descriptor-set.pb",
-      "sha256": "239dd4f1684e3b2802bdb028dd1d65f729fe8d963f359615cb31b9918289281a"
+      "sha256": "397d8301fbc6fe7f2f826c48f6259364ef3773145e18dd94a716e4b7a2fd546b"
     },
     "descriptors": "descriptors"
   }
