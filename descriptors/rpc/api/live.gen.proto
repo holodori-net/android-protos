@@ -14,6 +14,7 @@ import "enums/live_evaluation_rank_type.gen.proto";
 import "enums/live_multi_music_selection_type.gen.proto";
 import "enums/live_play_type.gen.proto";
 import "enums/live_result_type.gen.proto";
+import "enums/multi_game_type.gen.proto";
 import "enums/music_difficulty_type.gen.proto";
 import "google/api/annotations.proto";
 import "options/check_option.proto";
@@ -114,6 +115,7 @@ message LiveMatchRandomResponse {
 
 message LiveCreatePrivateRoomRequest {
   bool is_auto_play_allowed = 1;
+  .enums.MultiGameType multi_game_type = 2 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0 } }];
   .rpc.api.common.MultiGameCreatePrivateRoomInfo create_private_room_info = 1000;
 }
 
@@ -139,7 +141,7 @@ message LiveStartSingleResponse {
 }
 
 message LiveStartMultiRequest {
-  .enums.LivePlayType play_type = 1 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0, not_in: 1 } }];
+  .enums.LivePlayType play_type = 1 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0, not_in: 1, not_in: 4 } }];
   string self_selected_music_id = 2;
   string picked_music_id = 3 [(buf.validate.field) = { string: { min_bytes: 1 } }];
   .enums.MusicDifficultyType music_difficulty_type = 4 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0 } }];
@@ -254,6 +256,7 @@ message LiveContinueRequest {
 message LiveRetryRequest {
   .common.LiveBaseResult result = 1;
   int64 progress_millisecond = 2 [(buf.validate.field) = { int64: { gte: 0 } }];
+  bool is_auto_retry = 3;
 }
 
 message LiveRetryResponse {
@@ -264,6 +267,16 @@ message LiveRetryResponse {
 message LiveRetireRequest {
   .common.LiveBaseResult result = 1;
   int64 progress_millisecond = 2 [(buf.validate.field) = { int64: { gte: 0 } }];
+}
+
+message LiveStartPracticeRequest {
+  string music_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  .enums.MusicDifficultyType music_difficulty_type = 2 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0 } }];
+  string music_mv_category_id = 3;
+}
+
+message LiveFinishPracticeRequest {
+  int64 normal_speed_played_millisecond = 1 [(buf.validate.field) = { int64: { gte: 0 } }];
 }
 
 message LiveDeckPosition {
@@ -307,6 +320,14 @@ message LiveContinueResponse {
 }
 
 message LiveRetireResponse {
+  .rpc.api.common.Response common_response = 9999;
+}
+
+message LiveStartPracticeResponse {
+  .rpc.api.common.Response common_response = 9999;
+}
+
+message LiveFinishPracticeResponse {
   .rpc.api.common.Response common_response = 9999;
 }
 
@@ -380,6 +401,14 @@ service Live {
   rpc Retire (.rpc.api.LiveRetireRequest) returns (.rpc.api.LiveRetireResponse) {
     option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true, enabled_request_signature: true };
     option (google.api.http) = { post: "/Live/Retire", body: "*" };
+  }
+  rpc StartPractice (.rpc.api.LiveStartPracticeRequest) returns (.rpc.api.LiveStartPracticeResponse) {
+    option (options.check_option.check) = { enabled_response_cache: true };
+    option (google.api.http) = { post: "/Live/StartPractice", body: "*" };
+  }
+  rpc FinishPractice (.rpc.api.LiveFinishPracticeRequest) returns (.rpc.api.LiveFinishPracticeResponse) {
+    option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true, enabled_request_signature: true };
+    option (google.api.http) = { post: "/Live/FinishPractice", body: "*" };
   }
   rpc ListRecommendCharacterDeck (.rpc.api.LiveListRecommendCharacterDeckRequest) returns (.rpc.api.LiveListRecommendCharacterDeckResponse) {
     option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true, enabled_request_signature: true };

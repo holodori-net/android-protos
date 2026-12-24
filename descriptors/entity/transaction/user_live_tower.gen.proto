@@ -14,4 +14,5 @@ message UserLiveTower {
   string live_tower_id = 2 [(options.master.fk) = "LiveTower:id", (options.transaction.pk) = true];
   int32 cleared_stage_number = 3;
   .enums.MusicDifficultyType last_played_music_difficulty_type = 4;
+  int32 cleared_extra_stage_level = 5;
 }

@@ -1,0 +1,21 @@
+// Generated from APK FileDescriptorProto; original .proto source was not recovered.
+syntax = "proto3";
+
+package rpc.multi_game_server_manager;
+
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/qua-vision/vision-server/pkg/pb/rpc/multi_game_server_manager";
+option csharp_namespace = "Vision.Common.Proto.MultiGameServerManager";
+
+message NgWordCheckNgWordRequest {
+  string text = 1 [(buf.validate.field) = { string: { max_len: 10000, min_bytes: 1 } }];
+}
+
+message NgWordCheckNgWordResponse {
+  bool is_ng_word_contained = 1;
+}
+
+service NgWord {
+  rpc CheckNgWord (.rpc.multi_game_server_manager.NgWordCheckNgWordRequest) returns (.rpc.multi_game_server_manager.NgWordCheckNgWordResponse);
+}

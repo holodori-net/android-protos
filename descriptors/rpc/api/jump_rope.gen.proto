@@ -21,6 +21,7 @@ option csharp_namespace = "Vision.Common.Proto.Api";
 
 message JumpRopeMatchRandomRequest {
   string jump_rope_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  bool is_trial_play = 2;
   .rpc.api.common.MultiGameMatchRandomInfo match_random_info = 1000;
 }
 
@@ -43,6 +44,7 @@ message JumpRopeStartSingleRequest {
   string jump_rope_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }];
   int32 reward_up_stamina_consumption_quantity = 2 [(buf.validate.field) = { int32: { gte: 0 } }];
   string character_id = 3 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  bool is_trial_play = 4;
 }
 
 message JumpRopeStartSingleResponse {

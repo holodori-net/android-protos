@@ -152,6 +152,7 @@ message ParkQuestFinishTutorialLiveResponse {
 message ParkQuestRetryLiveRequest {
   .common.LiveBaseResult result = 1;
   int64 progress_millisecond = 2 [(buf.validate.field) = { int64: { gte: 0 } }];
+  bool is_auto_retry = 3;
 }
 
 message ParkQuestRetryLiveResponse {

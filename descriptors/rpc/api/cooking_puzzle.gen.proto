@@ -21,6 +21,7 @@ message CookingPuzzleStartRequest {
   string cooking_puzzle_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }];
   int32 reward_up_stamina_consumption_quantity = 2 [(buf.validate.field) = { int32: { gte: 0 } }];
   string character_id = 3 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  bool is_trial_play = 4;
 }
 
 message CookingPuzzleFinishRequest {

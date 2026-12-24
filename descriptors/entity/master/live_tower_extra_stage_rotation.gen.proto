@@ -1,0 +1,18 @@
+// Generated from APK FileDescriptorProto; original .proto source was not recovered.
+syntax = "proto3";
+
+package entity.master;
+
+import "entity/master/options/master.proto";
+
+option go_package = "github.com/qua-vision/vision-server/pkg/pb/master";
+option csharp_namespace = "Vision.Common.Proto.Master";
+
+message LiveTowerExtraStageRotation {
+  option (options.master.table) = true;
+  string group_id = 1 [(options.master.pk) = true];
+  int32 number = 2 [(options.master.pk) = true];
+  repeated string music_ids = 3 [(options.master.fk) = "Music:id"];
+  repeated string bonus_character_ids = 4 [(options.master.fk) = "Character:id"];
+  int32 bonus_character_score_up_permil_up = 5 [(options.master.optional) = true];
+}

@@ -19,6 +19,7 @@ option go_package = "github.com/qua-vision/vision-server/pkg/pb/rpc/api";
 option csharp_namespace = "Vision.Common.Proto.Api";
 
 message SplashBallMatchRandomRequest {
+  bool is_trial_play = 1;
   .rpc.api.common.MultiGameMatchRandomInfo match_random_info = 1000;
 }
 

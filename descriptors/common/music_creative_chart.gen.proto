@@ -1,0 +1,40 @@
+// Generated from APK FileDescriptorProto; original .proto source was not recovered.
+syntax = "proto3";
+
+package common;
+
+import "enums/live_result_type.gen.proto";
+import "enums/music_creative_chart_publish_type.gen.proto";
+import "enums/music_creative_chart_type.gen.proto";
+
+option go_package = "github.com/qua-vision/vision-server/pkg/pb/common";
+option csharp_namespace = "Vision.Common.Proto.Common";
+
+message MusicCreativeChartInfo {
+  string music_creative_chart_id = 1;
+  string music_id = 2;
+  string creator_user_name = 3;
+  bool is_favorite = 4;
+  string title = 5;
+  string thumbnail_image_url = 6;
+  int32 difficulty_value = 7;
+  repeated .enums.MusicCreativeChartType chart_types = 8;
+  repeated string music_creative_chart_tag_ids = 9;
+  int32 full_combo_note_count = 10;
+  int32 normal_note_count = 11;
+  int32 flick_note_count = 12;
+  int32 long_note_count = 13;
+  int64 like_count = 14;
+  int64 play_count = 15;
+  .enums.MusicCreativeChartPublishType publish_type = 16;
+  .enums.LiveResultType live_result_type = 17;
+  string preview_image_url = 18;
+  bool is_own = 19;
+  string creator_comment = 20;
+  bool is_playable = 21;
+}
+
+message MusicCreativeChartInfoMusicGrouping {
+  string music_id = 1;
+  repeated .common.MusicCreativeChartInfo chart_infos = 2;
+}

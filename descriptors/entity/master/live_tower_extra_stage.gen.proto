@@ -1,0 +1,20 @@
+// Generated from APK FileDescriptorProto; original .proto source was not recovered.
+syntax = "proto3";
+
+package entity.master;
+
+import "common/reward.gen.proto";
+import "entity/master/options/master.proto";
+
+option go_package = "github.com/qua-vision/vision-server/pkg/pb/master";
+option csharp_namespace = "Vision.Common.Proto.Master";
+
+message LiveTowerExtraStage {
+  option (options.master.table) = true;
+  string live_tower_id = 1 [(options.master.pk) = true, (options.master.fk) = "LiveTower:id"];
+  int64 base_clear_score = 2;
+  int64 clear_score_increment_per_level = 3 [(options.master.optional) = true];
+  string live_tower_extra_stage_rotation_group_id = 4 [(options.master.fk) = "LiveTowerExtraStageRotation:group_id"];
+  int64 base_live_deck_evaluation_value_benchmark = 8 [(options.master.optional) = true];
+  repeated .common.Reward clear_rewards = 1000 [(options.master.optional) = true];
+}

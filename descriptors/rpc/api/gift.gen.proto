@@ -26,6 +26,11 @@ message GiftItem {
   int64 limit_time = 7;
 }
 
+message GiftTopRequest {
+  .enums.GiftSortType sort_type = 1 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0 } }];
+  bool is_desc = 2;
+}
+
 message GiftTopResponse {
   repeated .rpc.api.GiftItem items = 1;
   int32 count = 2;
@@ -76,7 +81,7 @@ message GiftCountResponse {
 }
 
 service Gift {
-  rpc Top (.google.protobuf.Empty) returns (.rpc.api.GiftTopResponse) {
+  rpc Top (.rpc.api.GiftTopRequest) returns (.rpc.api.GiftTopResponse) {
     option (options.check_option.check) = { enabled_response_cache: true };
     option (google.api.http) = { post: "/Gift/Top", body: "*" };
   }

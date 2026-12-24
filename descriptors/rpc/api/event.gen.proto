@@ -45,6 +45,7 @@ message EventListEventInfoResponse {
       repeated .rpc.api.EventListEventInfoResponse.EventInfo.MarathonInfo.MarathonChapter marathon_chapters = 4;
       bool is_marathon_score_ranking_disable = 5 [(options.zap.hidden) = true];
       .enums.TipsHintType tips_hint_type = 6 [(options.zap.hidden) = true];
+      string common_marathon_event_badge_item_id = 7 [(options.master.fk) = "Item:id", (options.master.optional) = true];
       message MarathonChapter {
         string id = 1;
         int32 chapter_number = 2 [(options.zap.hidden) = true];

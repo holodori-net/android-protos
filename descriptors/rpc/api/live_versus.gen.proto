@@ -1,0 +1,135 @@
+// Generated from APK FileDescriptorProto; original .proto source was not recovered.
+syntax = "proto3";
+
+package rpc.api;
+
+import "buf/validate/validate.proto";
+import "common/live.gen.proto";
+import "common/reward.gen.proto";
+import "dto/multi_game_result/live_versus_result.gen.proto";
+import "entity/master/options/master.proto";
+import "enums/friend_status_type.gen.proto";
+import "enums/live_multi_music_selection_type.gen.proto";
+import "enums/live_result_type.gen.proto";
+import "enums/live_versus_mode_type.gen.proto";
+import "enums/music_difficulty_type.gen.proto";
+import "google/api/annotations.proto";
+import "options/check_option.proto";
+import "rpc/api/common/live.gen.proto";
+import "rpc/api/common/multi_game.gen.proto";
+import "rpc/api/common/profile.gen.proto";
+import "rpc/api/common/response.gen.proto";
+
+option go_package = "github.com/qua-vision/vision-server/pkg/pb/rpc/api";
+option csharp_namespace = "Vision.Common.Proto.Api";
+
+message LiveVersusDecideRoomNameRequest {
+  string room_name = 1 [(buf.validate.field) = { string: { max_len: 10000, min_bytes: 1 } }];
+}
+
+message LiveVersusStartMultiLiveRequest {
+  string self_selected_music_id = 1;
+  string picked_music_id = 2 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  .enums.MusicDifficultyType music_difficulty_type = 3 [(buf.validate.field) = { enum: { defined_only: true } }];
+  string character_id = 4 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  int32 deck_number = 5 [(buf.validate.field) = { int32: { gte: 1 } }];
+  .rpc.api.common.LiveSkinInfo skin_info = 6;
+  string music_mv_category_id = 7;
+  .enums.LiveMultiMusicSelectionType picked_music_selection_type = 8 [(buf.validate.field) = { enum: { defined_only: true } }];
+  string picked_music_creative_chart_id = 9;
+  repeated .rpc.api.common.MultiGameStampSendInfo stamp_send_infos = 100 [(buf.validate.field) = { repeated: { max_items: 200 } }];
+  repeated .rpc.api.common.MultiGameParkEmotionSendInfo park_emotion_send_infos = 101 [(buf.validate.field) = { repeated: { max_items: 200 } }];
+  .enums.LiveVersusModeType versus_mode_type = 200 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0 } }];
+}
+
+message LiveVersusStartMultiLiveResponse {
+  int32 seed = 1;
+  .rpc.api.common.Response common_response = 9999;
+}
+
+message LiveVersusFinishMultiLiveRequest {
+  string multi_game_result_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+}
+
+message LiveVersusFinishMultiLiveResponse {
+  .rpc.api.LiveVersusFinishMultiLiveResult result = 1;
+  .rpc.api.common.Response common_response = 9999;
+}
+
+message LiveVersusFinishDisconnectedMultiLiveRequest {
+  string multi_game_result_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }];
+  .dto.multi_game_result.LiveVersusResult result = 2;
+}
+
+message LiveVersusFinishDisconnectedMultiLiveResponse {
+  .rpc.api.LiveVersusFinishMultiLiveResult result = 1;
+  .rpc.api.common.Response common_response = 9999;
+}
+
+message LiveVersusFinishMultiLiveResult {
+  string music_id = 1 [(options.master.fk) = "Music:id"];
+  .enums.LiveVersusModeType mode_type = 2;
+  repeated .rpc.api.LiveVersusFinishMultiLiveResult.UserResult user_results = 3;
+  repeated .common.Reward music_clear_count_rewards = 4;
+  repeated .common.Reward music_full_combo_rewards = 5;
+  repeated .common.Reward music_max_combo_count_phase_rewards = 6;
+  .rpc.api.common.MultiGameResultPrivateRoomInfo private_room_info = 7;
+  message UserResult {
+    .rpc.api.common.BasicUserInfo user_info = 1;
+    int32 rank = 2 [(buf.validate.field) = { int32: { gte: 0 } }];
+    int32 denominator = 3 [(buf.validate.field) = { int32: { gte: 1 } }];
+    bool is_blocked_user = 4;
+    .enums.FriendStatusType friend_status_type = 5;
+    .enums.MusicDifficultyType music_difficulty_type = 6;
+    .common.LiveBaseResult result = 7;
+    .enums.LiveResultType result_type = 8;
+    bool is_disconnected = 9;
+    .rpc.api.LiveVersusFinishMultiLiveResult.UserResult.BattleResult battle_result = 10;
+    .rpc.api.LiveVersusFinishMultiLiveResult.UserResult.CasualTournamentResult casual_tournament_result = 11;
+    .rpc.api.LiveVersusFinishMultiLiveResult.UserResult.SeriousTournamentResult serious_tournament_result = 12;
+    .rpc.api.LiveVersusFinishMultiLiveResult.UserResult.SurvivalResult survival_result = 13;
+    .rpc.api.LiveVersusFinishMultiLiveResult.UserResult.MissCountResult miss_count_result = 14;
+    message BattleResult {
+      int64 score = 1 [(buf.validate.field) = { int64: { gte: 0 } }];
+    }
+    message CasualTournamentResult {
+      int32 perfect_judge_achievement_ten_permyriad = 1 [(buf.validate.field) = { int32: { gte: 0 } }];
+      int64 perfect_judge_score = 2 [(buf.validate.field) = { int64: { gte: 0 } }];
+    }
+    message SeriousTournamentResult {
+      int32 technical_achievement_ten_permyriad = 1 [(buf.validate.field) = { int32: { gte: 0 } }];
+      int64 technical_score = 2 [(buf.validate.field) = { int64: { gte: 0 } }];
+    }
+    message SurvivalResult {
+      int32 remaining_life = 1 [(buf.validate.field) = { int32: { gte: 0 } }];
+      int64 survival_time_milliseconds = 2 [(buf.validate.field) = { int64: { gte: 0 } }];
+    }
+    message MissCountResult {
+      int32 miss_count = 1 [(buf.validate.field) = { int32: { gte: 0 } }];
+    }
+  }
+}
+
+message LiveVersusDecideRoomNameResponse {
+  .rpc.api.common.Response common_response = 9999;
+}
+
+service LiveVersus {
+  rpc DecideRoomName (.rpc.api.LiveVersusDecideRoomNameRequest) returns (.rpc.api.LiveVersusDecideRoomNameResponse) {
+    option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true };
+    option (options.check_option.error) = { error_codes: ERROR_CODE_NG_WORD_CONTAINS, error_codes: ERROR_CODE_NG_WORD_ONLY_EXCLUDE_SYMBOL, error_codes: ERROR_CODE_MULTI_GAME_LIVE_VERSUS_DECIDE_ROOM_NAME_COUNT_RATE_LIMIT_EXCEEDED };
+    option (google.api.http) = { post: "/LiveVersus/DecideRoomName", body: "*" };
+  }
+  rpc StartMultiLive (.rpc.api.LiveVersusStartMultiLiveRequest) returns (.rpc.api.LiveVersusStartMultiLiveResponse) {
+    option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true };
+    option (google.api.http) = { post: "/LiveVersus/StartMultiLive", body: "*" };
+  }
+  rpc FinishMultiLive (.rpc.api.LiveVersusFinishMultiLiveRequest) returns (.rpc.api.LiveVersusFinishMultiLiveResponse) {
+    option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true };
+    option (google.api.http) = { post: "/LiveVersus/FinishMultiLive", body: "*" };
+  }
+  rpc FinishDisconnectedMultiLive (.rpc.api.LiveVersusFinishDisconnectedMultiLiveRequest) returns (.rpc.api.LiveVersusFinishDisconnectedMultiLiveResponse) {
+    option (options.check_option.check) = { disabled_master_version: true, enabled_response_cache: true, enabled_request_signature: true };
+    option (google.api.http) = { post: "/LiveVersus/FinishDisconnectedMultiLive", body: "*" };
+  }
+}

@@ -1,0 +1,31 @@
+// Generated from APK FileDescriptorProto; original .proto source was not recovered.
+syntax = "proto3";
+
+package dto.multi_game_result;
+
+import "buf/validate/validate.proto";
+import "common/live.gen.proto";
+import "dto/multi_game_result/common.gen.proto";
+import "entity/master/options/master.proto";
+import "enums/live_versus_mode_type.gen.proto";
+import "enums/music_difficulty_type.gen.proto";
+import "options/multi_game_result.proto";
+
+option go_package = "github.com/qua-vision/vision-server/pkg/pb/dto/multi_game_result";
+option csharp_namespace = "Vision.Common.Proto.Dto.MultiGameResult";
+
+message LiveVersusResult {
+  option (options.multi_game_result.message) = { multi_game_type: MULTI_GAME_TYPE_LIVE_VERSUS };
+  string music_id = 1 [(buf.validate.field) = { string: { min_bytes: 1 } }, (options.master.fk) = "Music:id"];
+  repeated .dto.multi_game_result.LiveVersusResult.UserResult user_results = 2 [(buf.validate.field) = { repeated: { min_items: 1 } }];
+  .enums.LiveVersusModeType mode_type = 3;
+  string music_creative_chart_id = 4;
+  int64 live_finish_time_unix_milli = 5 [(buf.validate.field) = { int64: { gt: 0 } }];
+  message UserResult {
+    .enums.MusicDifficultyType music_difficulty_type = 1 [(buf.validate.field) = { enum: { defined_only: true } }];
+    .common.LiveBaseResult result = 2;
+    int64 survival_time_milliseconds = 3 [(buf.validate.field) = { int64: { gte: 0 } }];
+    int32 player_number = 4 [(buf.validate.field) = { int32: { gte: 0 } }];
+    .dto.multi_game_result.MultiGameCommonUserResult common_user_result = 100 [(buf.validate.field) = { required: true }];
+  }
+}

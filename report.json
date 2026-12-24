@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "requestedVersion": "1.3.1",
+  "requestedVersion": "1.3.100",
   "app": {
-    "versionName": "1.3.1",
-    "versionCode": 1795686214
+    "versionName": "1.3.100",
+    "versionCode": 1797480488
   },
-  "archiveSha256": "253bb4999ae11d54b6b617905ccb5abc4c8df0857833abfdce18a1e0aca0a482",
+  "archiveSha256": "c9aa1fcc6ed86ce9e5040f5a654a0e551e8153cce402161f3d07a8d1b94dfcec",
   "inputs": {
-    "il2cpp": "dc65a0b372bd34d7a8cdb72225969335da453a2431c3bb087616b01f8f0bfdda",
-    "metadata": "487cddd44459b9ac351ccdad41eaea16d7ca8376f98d909935f7b1473708a534",
-    "literals": "75a6a80289473e920712adf85fea19e8768d91ce59f467db6335d4553e3b0757",
-    "methods": "b4cc76fd0bb32eefe09174ce35a97dd3da06fe57c6804abab74f7f90c34609cd",
-    "fields": "deb3a4b986fd51249d5d88959465c7dad162ea135a29ed41177aa9f4b6f6c81e"
+    "il2cpp": "da43ef499392766f744a046c89d9aa5d23cc75e75f7fad5bd28b0fc7449776d3",
+    "metadata": "69183e1bd3b3c2be292ccfe07565628c5a8e0430fd1e349309898fea57229fe7",
+    "literals": "7cb2d13a039b437bf6d7bdef4a0c14f524bdf92b6c54842a429ae65b92165a0a",
+    "methods": "60f8625137f919f15eb5c52f3610da32431bb6bb3d28186db5d97220a69e4eec",
+    "fields": "7dd2f8b13e8ade7bbb392022888991db3b30f8362c8cafc52ca1ae377d2be5f8"
   },
   "tools": {
     "node": "v24.24.0",
@@ -30,11 +30,11 @@
     }
   },
   "counts": {
-    "methods": 262217,
-    "literals": 52381,
+    "methods": 270050,
+    "literals": 53628,
     "fields": 2,
-    "descriptors": 655,
-    "protoSources": 655
+    "descriptors": 662,
+    "protoSources": 662
   },
   "validation": {
     "protoSources": {
@@ -48,7 +48,7 @@
     "manifest": "manifest.json",
     "descriptorSet": {
       "path": "descriptor-set.pb",
-      "sha256": "397d8301fbc6fe7f2f826c48f6259364ef3773145e18dd94a716e4b7a2fd546b"
+      "sha256": "4c36d6ca686a043f368fb2fa23064fd8af81da2483492b29acca891ec26eab98"
     },
     "descriptors": "descriptors"
   }

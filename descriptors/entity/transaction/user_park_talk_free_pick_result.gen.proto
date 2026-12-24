@@ -10,6 +10,6 @@ option go_package = "github.com/qua-vision/vision-server/pkg/pb/transaction";
 option csharp_namespace = "Vision.Common.Proto.Transaction";
 
 message UserParkTalkFreePickResult {
-  string picked_park_talk_free_grouping_group_id = 2 [(options.master.fk) = "ParkTalkFreeGrouping:groupId", (options.transaction.pk) = true];
+  string picked_park_talk_free_grouping_group_id = 2 [(options.master.fk) = "ParkTalkFreeGrouping:group_id", (options.transaction.pk) = true];
   string area_id = 3 [(options.master.fk) = "Area:id"];
 }

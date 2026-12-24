@@ -4,6 +4,7 @@ syntax = "proto3";
 package rpc.multi_game_server_manager;
 
 import "buf/validate/validate.proto";
+import "common/music_creative_chart.gen.proto";
 import "enums/live_multi_music_selection_type.gen.proto";
 
 option go_package = "github.com/qua-vision/vision-server/pkg/pb/rpc/multi_game_server_manager";
@@ -23,6 +24,26 @@ message LiveMultiUserSelectedMusic {
   .enums.LiveMultiMusicSelectionType selection_type = 3 [(buf.validate.field) = { enum: { defined_only: true } }];
 }
 
+message MultiGameLivePickVersusMusicRequest {
+  repeated .rpc.multi_game_server_manager.LiveVersusUserSelectedMusic user_selected_musics = 1 [(buf.validate.field) = { repeated: { min_items: 1 } }];
+  bool is_music_creative_chart_mode = 2;
+}
+
+message MultiGameLivePickVersusMusicResponse {
+  .rpc.multi_game_server_manager.LiveVersusUserSelectedMusic user_selected_music = 1;
+  repeated .rpc.multi_game_server_manager.LiveVersusUserSelectedMusic user_selected_musics = 2;
+  repeated .common.MusicCreativeChartInfo music_creative_chart_infos = 3;
+  string chart_file_url = 4;
+}
+
+message LiveVersusUserSelectedMusic {
+  string public_user_id = 1;
+  string music_id = 2;
+  string music_creative_chart_id = 3;
+  .enums.LiveMultiMusicSelectionType selection_type = 4 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0, not_in: 3 } }];
+}
+
 service MultiGameLive {
   rpc PickMusic (.rpc.multi_game_server_manager.MultiGameLivePickMusicRequest) returns (.rpc.multi_game_server_manager.MultiGameLivePickMusicResponse);
+  rpc PickVersusMusic (.rpc.multi_game_server_manager.MultiGameLivePickVersusMusicRequest) returns (.rpc.multi_game_server_manager.MultiGameLivePickVersusMusicResponse);
 }

@@ -10,6 +10,6 @@ option go_package = "github.com/qua-vision/vision-server/pkg/pb/transaction";
 option csharp_namespace = "Vision.Common.Proto.Transaction";
 
 message UserShopChargeItemConsumable {
-  string shop_charge_item_consumable_shop_charge_item_id = 2 [(options.master.fk) = "ShopChargeItemConsumable:shopChargeItemId", (options.transaction.pk) = true];
+  string shop_charge_item_consumable_shop_charge_item_id = 2 [(options.master.fk) = "ShopChargeItemConsumable:shop_charge_item_id", (options.transaction.pk) = true];
   int64 last_purchased_time = 3;
 }

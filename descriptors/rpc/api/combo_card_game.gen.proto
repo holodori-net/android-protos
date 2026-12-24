@@ -20,6 +20,7 @@ option csharp_namespace = "Vision.Common.Proto.Api";
 
 message ComboCardGameMatchRandomRequest {
   int64 bet_coin_quantity = 1 [(buf.validate.field) = { int64: { gt: 0 } }];
+  bool is_trial_play = 2;
   .rpc.api.common.MultiGameMatchRandomInfo match_random_info = 1000;
 }
 

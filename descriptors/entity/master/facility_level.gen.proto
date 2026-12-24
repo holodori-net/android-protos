@@ -15,6 +15,5 @@ message FacilityLevel {
   int32 level = 2 [(options.master.pk) = true];
   string description_lang_id = 3 [(options.master.fk) = "LangFacilityLevel:id"];
   string unlock_condition_group_id = 5 [(options.master.fk) = "Condition:group_id", (options.master.optional) = true];
-  int32 order = 999;
   repeated .common.Consumption consumptions = 1000 [(options.master.optional) = true];
 }

@@ -13,4 +13,5 @@ message UserGachaButton {
   string gacha_button_id = 2 [(options.master.fk) = "GachaButton:id", (options.transaction.pk) = true];
   int32 draw_count = 3;
   int64 last_draw_time = 4;
+  int64 read_time = 5;
 }

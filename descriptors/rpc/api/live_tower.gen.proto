@@ -25,8 +25,9 @@ message LiveTowerStartLiveRequest {
   string character_id = 5 [(buf.validate.field) = { string: { min_bytes: 1 } }];
   int32 deck_number = 6 [(buf.validate.field) = { int32: { gte: 1 } }];
   bool is_auto_play = 7;
-  .rpc.api.common.LiveSkinInfo skin_info = 8;
+  .rpc.api.common.LiveSkinInfo skin_info = 8 [(buf.validate.field) = { required: true }];
   string music_mv_category_id = 9;
+  bool is_extra_stage = 10;
 }
 
 message LiveTowerStartLiveResponse {
@@ -61,6 +62,7 @@ message LiveTowerFinishLiveResponse {
 message LiveTowerRetryLiveRequest {
   .common.LiveBaseResult result = 1;
   int64 progress_millisecond = 2 [(buf.validate.field) = { int64: { gte: 0 } }];
+  bool is_auto_retry = 3;
 }
 
 message LiveTowerRetryLiveResponse {

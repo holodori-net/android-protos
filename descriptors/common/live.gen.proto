@@ -38,3 +38,10 @@ message LiveMultiUserSelectedMusic {
   string music_id = 2;
   .enums.LiveMultiMusicSelectionType selection_type = 3 [(buf.validate.field) = { enum: { defined_only: true } }];
 }
+
+message LiveVersusUserSelectedMusic {
+  string user_id = 1;
+  string music_id = 2;
+  string music_creative_chart_id = 3;
+  .enums.LiveMultiMusicSelectionType selection_type = 4 [(buf.validate.field) = { enum: { defined_only: true, not_in: 0, not_in: 3 } }];
+}

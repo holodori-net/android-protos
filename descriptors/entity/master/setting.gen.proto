@@ -111,6 +111,18 @@ message Setting {
   int32 multi_game_random_match_re_enter_max_retry_count = 1433;
   int32 multi_game_discommunication_time_limit_milliseconds = 1434;
   int32 multi_game_live_cooperation_asset_download_time_limit_milliseconds = 1435;
+  int32 multi_game_live_versus_max_user_count = 1436;
+  int32 multi_game_live_versus_battle_gauge_max_score = 1441;
+  int64 multi_game_live_versus_battle_deck_power = 1442;
+  int32 multi_game_live_versus_room_name_max_length = 1443;
+  int32 multi_game_live_versus_private_room_min_user_count = 1444;
+  int32 multi_game_live_versus_exit_time_limit_seconds = 1445;
+  int32 multi_game_live_versus_member_decidable_min_user_count = 1446;
+  int32 multi_game_live_versus_discommunication_time_limit_milliseconds = 1447;
+  int32 multi_game_live_versus_asset_download_time_limit_milliseconds = 1448;
+  int32 multi_game_live_versus_music_selection_time_limit_seconds = 1449;
+  int32 multi_game_live_versus_music_creative_chart_selection_time_limit_seconds = 1450;
+  int32 multi_game_live_versus_music_difficulty_selection_time_limit_seconds = 1451;
   int32 music_list_highest_score_rating_rank_limit = 1501;
   int32 music_highest_score_rating_ranking_aggregation_target_hour = 1504;
   int32 music_highest_score_rating_ranking_aggregation_target_minute = 1505;
@@ -136,6 +148,7 @@ message Setting {
   int32 skill_tree_preset_name_max_length = 1622;
   int32 skill_tree_preset_user_memo_max_length = 1623;
   int32 skill_tree_preset_max_count = 1624;
+  int32 skill_tree_released_node_progress_bar_max_count_lower_limit = 1625;
   int32 work_slot_reset_interval_hours = 1700;
   int32 work_slot_power_debounce_milliseconds = 1701;
   int32 work_local_push_cool_time_minutes = 1702;
@@ -168,6 +181,7 @@ message Setting {
   int32 music_creative_chart_live_result_note_count_tolerance = 2138;
   int32 music_creative_chart_estimated_difficulty_value_upper_tolerance = 2139;
   int32 music_creative_chart_estimated_difficulty_value_lower_tolerance = 2140;
+  int32 music_creative_chart_creator_comment_max_length = 2141;
   int32 marathon_recommend_deck_bonus_permil_multiply = 2402;
   int32 notification_list_api_call_interval_minute = 2500;
   bool is_enable_realtime_notification = 2501;

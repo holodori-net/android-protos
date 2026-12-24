@@ -124,7 +124,7 @@ service AccountMigration {
   }
   rpc PrepareMigrationPassword (.rpc.api.AccountMigrationPrepareMigrationPasswordRequest) returns (.rpc.api.AccountMigrationPrepareMigrationPasswordResponse) {
     option (options.check_option.check) = { disabled_game_auth_token: true, disabled_master_version: true };
-    option (options.check_option.error) = { error_codes: ERROR_CODE_ACCOUNT_MIGRATION_ID_OR_PASSWORD_INVALID, error_codes: ERROR_CODE_MIGRATION_BAN, error_codes: ERROR_CODE_MIGRATION_FAILED, error_codes: ERROR_CODE_MIGRATION_TARGET_NOT_FOUND };
+    option (options.check_option.error) = { error_codes: ERROR_CODE_ACCOUNT_MIGRATION_ID_OR_PASSWORD_INVALID, error_codes: ERROR_CODE_MIGRATION_BAN, error_codes: ERROR_CODE_MIGRATION_FAILED, error_codes: ERROR_CODE_MIGRATION_TARGET_NOT_FOUND, error_codes: ERROR_CODE_PASSWORD_MIGRATION_FAILED_COUNT_LIMIT_EXCEEDED };
     option (google.api.http) = { post: "/AccountMigration/PrepareMigrationPassword", body: "*" };
   }
   rpc LinkApple (.rpc.api.AccountMigrationLinkAppleRequest) returns (.rpc.api.AccountMigrationLinkAppleResponse) {

@@ -62,6 +62,8 @@ message GachaListResponseGacha {
   string promotion_text = 28;
   string promotion_sub_text = 29;
   int32 term_limited_hours = 30;
+  string card_select_view_title = 31;
+  bool is_unread = 32;
 }
 
 message GachaListResponseCardSelect {
